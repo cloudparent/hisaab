@@ -108,7 +108,7 @@ ${facts.map((f) => `[${f.id}] ${f.text}`).join('\n')}`;
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY! },
     body: JSON.stringify({
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
-      generationConfig: { responseFormat: { text: { mimeType: 'application/json', schema: replySchema } } },
+      generationConfig: { responseFormat: { text: { mimeType: 'APPLICATION_JSON', schema: replySchema } } },
     }),
     signal: AbortSignal.timeout(25_000),
   });
